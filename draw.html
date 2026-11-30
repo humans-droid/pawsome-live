@@ -15,7 +15,21 @@
   .bar .logo-box{background:var(--hot);height:100%;padding:0 40px;display:flex;align-items:center;border-radius:999px}
   .bar .logo-box img{height:50px}
   .bar .rotator{flex:1;font-size:38px;font-weight:700;color:var(--hot);height:1.2em;margin-left:40px}
-  .bar .lyb{font-family:"Luckiest";font-size:38px;color:#fff;background:var(--pink);height:100%;display:flex;align-items:center;padding:8px 40px 0;border-radius:999px}
+  .bar .mid{flex:1;position:relative;height:100%;margin:0 30px 0 36px;overflow:hidden}
+  .bar .mid .rotator{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0}
+  .trk{position:absolute;inset:0;display:none;align-items:center;gap:18px;white-space:nowrap;font-size:34px}
+  .trk .lab{font-family:"Luckiest";color:#fff;background:var(--hot);border-radius:999px;padding:8px 18px 2px;font-size:28px}
+  .trk .now{font-weight:700;color:var(--plum);overflow:hidden;text-overflow:ellipsis;max-width:640px}
+  .trk .cnt{font-weight:700;color:var(--hot);font-size:26px}
+  .trk .nx{font-weight:600;color:var(--plum);opacity:.75;font-size:28px;overflow:hidden;text-overflow:ellipsis;max-width:420px}
+  .trk.show{display:flex;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+  .spin{font-family:"Luckiest";font-size:36px;color:#fff;background:var(--pink);height:100%;display:flex;align-items:center;gap:12px;padding:8px 36px 0;border-radius:999px;white-space:nowrap}
+  .spin b{font-size:46px;color:var(--gold);min-width:40px;text-align:center}
+  .spin.bump{animation:bump .7s cubic-bezier(.2,1.8,.4,1)}
+  .spin .wh{display:inline-block}
+  .spin.bump .wh{animation:whirl 1.6s cubic-bezier(.1,.6,.2,1)}
+  @keyframes bump{40%{transform:scale(1.18)}}
+  @keyframes whirl{to{transform:rotate(1080deg)}}
 
   /* scrolling comps board */
   .board{position:absolute;overflow:hidden;border-radius:26px;background:var(--blush)}
@@ -44,18 +58,20 @@
 
 <div class="bar">
   <div class="logo-box"><img src="assets/logo.svg" alt="" style="filter:brightness(0) invert(1)"></div>
+  <div class="mid"><div class="trk" id="trk"></div>
   <div class="rotator" id="msg">
     <span>🔮 Get your manifests in the chat!</span>
     <span>📣 Share the live &amp; comment SHARED for a chance of a free ticket</span>
     <span>🎟️ Final chance for tickets – good luck everyone!</span>
     <span>🐾 Drop your dog's name in the chat</span>
     <span>💖 Remember to say Love You Bye!</span>
-  </div>
-  <div class="lyb">Love you bye 💖</div>
+  </div></div>
+  <div class="spin" id="spin"><span class="wh">🎡</span> <b id="sn">0</b> spins</div>
 </div>
 
 <script src="assets/comps.js"></script>
 <script src="assets/allcomps.js"></script>
+<script src="assets/live-state.js"></script>
 <script>window.PAWSOME_NOSNOW=true</script>
 <script src="assets/pawsome.js"></script>
 <script>
@@ -134,5 +150,23 @@
   }
 
   P.rotate(document.getElementById('msg'), 6000);
+
+  // Up-next tracker + wheel spin counter, driven by the control dock (control.html)
+  const PL = PawsomeLive, trk = document.getElementById('trk'), msg = document.getElementById('msg'), spinEl = document.getElementById('spin');
+  const spinSound = new Audio('assets/sfx/spin.mp3'); spinSound.volume = Math.min(1, +P.param('vol', 0.7));
+  PL.watch((s, prev) => {
+    const v = PL.view(s);
+    if (v.now){
+      trk.innerHTML = `<span class="lab">Now drawing</span><span class="now">${v.now.title}</span><span class="cnt">${v.n}/${v.total}</span>` +
+        (v.next ? `<span class="nx">Up next ▸ ${v.next.title}</span>` : `<span class="nx">Last draw of the night! 🎉</span>`);
+      if (!prev || prev.current !== s.current){ trk.classList.remove('show'); void trk.offsetWidth; }
+      trk.classList.add('show'); msg.style.visibility = 'hidden';
+    } else { trk.classList.remove('show'); msg.style.visibility = 'visible'; }
+    document.getElementById('sn').textContent = s.spins;
+    if (prev && s.spins > prev.spins && Date.now() - s.spinAt < 5000){
+      spinEl.classList.remove('bump'); void spinEl.offsetWidth; spinEl.classList.add('bump');
+      if (P.param('sound','1') !== '0'){ spinSound.currentTime = 0; spinSound.play().catch(()=>{}); }
+    }
+  });
 </script>
 </body></html>

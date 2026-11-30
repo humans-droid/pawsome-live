@@ -6,7 +6,7 @@
   .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
   .burst{background:var(--hot);border:14px solid #fff;border-radius:60px;padding:50px 90px 30px;box-shadow:0 24px 0 rgba(91,26,60,.3)}
   .burst h1{font-size:170px;color:#fff;text-shadow:0 10px 0 rgba(91,26,60,.25)}
-  .burst p{font-size:54px;font-weight:700;color:#fff;margin-top:6px}
+  .burst p{font-size:48px;font-weight:700;color:#fff;margin-top:6px;white-space:nowrap}
   .in{animation:bounceIn 1s cubic-bezier(.2,1.6,.4,1) both,out .6s ease-in forwards var(--hold,6.5s)}
   @keyframes bounceIn{from{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}}
   @keyframes out{to{transform:translate(-50%,-50%) scale(.6);opacity:0}}
@@ -21,6 +21,7 @@
 <body>
 <div id="root"></div>
 <script>window.PAWSOME_NOSNOW=true</script>
+<script src="assets/live-state.js"></script>
 <script src="assets/pawsome.js"></script>
 <script>
   const P = Pawsome, type = P.param('type','winner'), root = document.getElementById('root');
@@ -32,6 +33,8 @@
     lastcall: {big:false, ico:'⏰', h:'FINAL CALL!',         p:'Last chance for tickets before the next draw'}
   }[type] || {};
   if (P.param('text')) T.p = P.param('text');
+  if (type === 'winner'){ const s = PawsomeLive.get(), w = s.winners[s.winners.length-1];
+    if (w && Date.now() - s.winnerAt < 10*60000) T.p = `🎉 ${w.name} – ${w.prize} 🎉`; }
   if (T.hold) document.documentElement.style.setProperty('--hold', T.hold);
   // Sound effect (plays through OBS when "Control audio via OBS" is ticked)
   if (P.param('sound','1') !== '0'){

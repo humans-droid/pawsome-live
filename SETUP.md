@@ -75,3 +75,13 @@ Want different wording? Add `&text=Your words here` to the end of the link, e.g.
 
 ## Each week
 Only the comps change: the 3 headline cards and the scrolling "Tonight's draws" list (pre-live, going-live and BRB screens), plus the "New tonight" comps on the outro (signed-off launches from the LAUNCH CALENDAR), all in assets/comps.js. Ask Claude to refresh them (it takes a couple of minutes), or set up the weekly scheduled task that does it on Wednesday mornings.
+
+## Control dock – up-next tracker, wheel spins and tonight's winners
+**Docks → Custom Browser Docks** → Dock Name `Pawsome Control`, URL `https://humans-droid.github.io/pawsome-live/control.html` → Apply. Drag the dock wherever suits (Jess can run it).
+
+- **Next draw ▶** moves the "Now drawing / Up next" strip on the draw screens along. Click any draw to jump to it; ✕ hides one you're not doing tonight.
+- **+1 SPIN 🎡** every time someone posts their order number and you spin the wheel – the counter on screen bumps with a wheel sound.
+- **Tonight's winners**: type the name (the prize fills in with the current draw) → Add winner → press your Winner pop-up key and it shows their name. Every winner added scrolls along the bottom of the outro.
+- Everything resets itself the next day, or tap **Start a fresh live** (twice).
+
+Test it once before Wednesday: press Next draw and +1 SPIN in the dock and check the draw scene updates.

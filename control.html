@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pawsome Live – Control</title>
+<style>
+  @font-face{font-family:"Fredoka";font-weight:600;src:url(assets/fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"Fredoka";font-weight:700;src:url(assets/fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+  :root{--hot:#EC2D8C;--pink:#F368A5;--blush:#FFE6F1;--plum:#5B1A3C;--gold:#FFD34E}
+  *{box-sizing:border-box}
+  body{margin:0;padding:10px;font-family:"Fredoka",system-ui,sans-serif;background:#2b1020;color:#fff;font-size:15px}
+  h2{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--pink);margin:14px 0 6px}
+  button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;color:#fff;background:#5a2a45}
+  button.big{background:var(--hot);font-size:18px;flex:1}
+  button.gold{background:var(--gold);color:var(--plum)}
+  .row{display:flex;gap:6px;align-items:center}
+  .now{background:var(--hot);border-radius:12px;padding:10px 12px;margin:6px 0}
+  .now small{display:block;opacity:.85;font-weight:600}
+  .now b{font-size:18px}
+  ul{list-style:none;margin:6px 0;padding:0;max-height:260px;overflow:auto;border-radius:10px;background:#3a1530}
+  li{display:flex;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid #4d2040;cursor:pointer}
+  li:hover{background:#4d2040}
+  li .st{width:20px;text-align:center}
+  li .t{flex:1}
+  li .p{color:var(--gold);font-weight:700}
+  li .x{background:none;padding:2px 6px;opacity:.6}
+  li.done .t{opacity:.5;text-decoration:line-through}
+  li.cur{background:var(--hot)}
+  li.hid{opacity:.35}
+  .spins{font-size:44px;font-weight:700;text-align:center;min-width:90px}
+  input{font:inherit;width:100%;padding:9px 10px;border-radius:10px;border:0;margin:4px 0}
+  .w{display:flex;justify-content:space-between;gap:6px;padding:5px 10px;background:#3a1530;border-radius:8px;margin:4px 0}
+  .tip{opacity:.7;font-size:12px;margin-top:4px}
+</style></head>
+<body>
+<h2>🎟️ Draw tracker</h2>
+<div class="now" id="now"></div>
+<div class="row"><button onclick="back()">◀</button><button class="big" onclick="next()">Next draw ▶</button></div>
+<ul id="list"></ul>
+<div class="tip">Click a draw to jump to it · ✕ hides it from tonight's list</div>
+
+<h2>🎡 Wheel spins</h2>
+<div class="row"><button onclick="spin(-1)">−1</button><div class="spins" id="spins">0</div><button class="big" onclick="spin(1)">+1 SPIN 🎡</button></div>
+
+<h2>🏆 Tonight's winners</h2>
+<input id="wn" placeholder="Winner's name (e.g. Sarah P)" onkeydown="if(event.key==='Enter')addWinner()">
+<input id="wp" placeholder="Prize (fills in with the current draw)">
+<button class="big gold" style="width:100%" onclick="addWinner()">Add winner 🎉</button>
+<div class="tip">Add the name, then press your Winner pop-up key – it shows their name. All winners appear on the outro.</div>
+<div id="wins"></div>
+
+<h2>Reset</h2>
+<button id="rs" onclick="resetLive()">Start a fresh live</button>
+
+<script src="assets/comps.js"></script>
+<script src="assets/live-state.js"></script>
+<script>
+  const PL = PawsomeLive, $ = id => document.getElementById(id);
+  function render(s){
+    const v = PL.view(s), all = PL.draws();
+    $('now').innerHTML = v.now
+      ? `<small>NOW DRAWING · ${v.n} of ${v.total}</small><b>${v.now.title}</b><small>Up next: ${v.next ? v.next.title : 'that\'s the lot! 🎉'}</small>`
+      : `<small>Not started</small><b>Press "Next draw" for the first one</b><small>${v.total} live draws tonight</small>`;
+    $('list').innerHTML = all.map((d,i) => {
+      const hid = s.hidden.includes(i), cur = s.current === i, done = s.done.includes(i);
+      return `<li class="${cur?'cur':''} ${done?'done':''} ${hid?'hid':''}" onclick="jump(${i})"><span class="st">${cur?'▶':done?'✓':''}</span><span class="t">${d.title}</span><span class="p">${d.price}</span><button class="x" onclick="event.stopPropagation();toggle(${i})">${hid?'↺':'✕'}</button></li>`;
+    }).join('') || '<li>No live draws found for tonight</li>';
+    $('spins').textContent = s.spins;
+    if (!$('wp').matches(':focus')) $('wp').value = v.now ? v.now.title : '';
+    $('wins').innerHTML = s.winners.map((w,i) => `<div class="w"><span>🏆 <b>${w.name}</b> – ${w.prize}</span><button class="x" style="background:none;padding:0 4px" onclick="delWinner(${i})">✕</button></div>`).join('');
+  }
+  function next(){ PL.set(s => { const v = PL.view(s); if (v.now && !s.done.includes(v.now.i)) s.done.push(v.now.i);
+    const nxt = v.now ? v.next : v.list.find(d => !s.done.includes(d.i)); if (nxt) s.current = nxt.i; }); }
+  function back(){ PL.set(s => { const v = PL.view(s), pos = v.list.findIndex(d => d.i === s.current);
+    if (pos > 0){ const p = v.list[pos-1]; s.current = p.i; s.done = s.done.filter(x => x !== p.i); } }); }
+  function jump(i){ PL.set(s => { s.current = i; s.done = s.done.filter(x => x !== i); }); }
+  function toggle(i){ PL.set(s => { s.hidden = s.hidden.includes(i) ? s.hidden.filter(x => x !== i) : [...s.hidden, i]; }); }
+  function spin(d){ PL.set(s => { s.spins = Math.max(0, s.spins + d); if (d > 0) s.spinAt = Date.now(); }); }
+  function addWinner(){ const name = $('wn').value.trim(); if (!name) return;
+    const prize = $('wp').value.trim() || 'a Pawsome prize';
+    PL.set(s => { s.winners.push({name, prize, t: Date.now()}); s.winnerAt = Date.now(); });
+    $('wn').value = ''; $('wp').blur(); }
+  function delWinner(i){ PL.set(s => { s.winners.splice(i,1); }); }
+  let armed = 0;
+  function resetLive(){ const b = $('rs');
+    if (Date.now() - armed < 4000){ PL.reset(); b.textContent = 'Start a fresh live'; armed = 0; return; }
+    armed = Date.now(); b.textContent = 'Tap again to clear tracker, spins & winners';
+    setTimeout(() => { if (Date.now() - armed >= 4000) b.textContent = 'Start a fresh live'; }, 4100); }
+  PL.watch(render, 300);
+</script>
+</body></html>

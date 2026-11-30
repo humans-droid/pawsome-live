@@ -21,6 +21,14 @@
   .side.l .nc:nth-child(even){transform:rotate(-1.5deg)} .side.l .nc:nth-child(odd){transform:rotate(1.2deg)}
   .side.r .nc:nth-child(even){transform:rotate(1.5deg)}  .side.r .nc:nth-child(odd){transform:rotate(-1.2deg)}
   body.nonew h1,body.nonew .congrats{left:200px;right:200px}
+  /* tonight's real winners (typed into the control dock during the live) */
+  .wins{position:absolute;left:0;right:0;top:850px;height:230px;overflow:hidden;display:none}
+  .wins .lbl{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:2;font-size:30px;padding:10px 34px 8px}
+  .wins .track{display:flex;gap:28px;width:max-content;padding:70px 0 0;animation:scroll var(--speed,60s) linear infinite}
+  .wcard{background:#fff;border-radius:28px;padding:18px 34px 16px;box-shadow:0 10px 0 rgba(91,26,60,.25);text-align:center;white-space:nowrap}
+  .wcard b{display:block;font-family:"Luckiest";font-size:44px;color:var(--hot);padding-top:6px}
+  .wcard span{font-size:26px;font-weight:700;color:var(--plum)}
+  body.haswins .wins{display:block} body.haswins .reel{display:none}
   body.nonew .deal{top:330px} body.nonew .congrats{top:440px} body.nonew .lyb{top:600px}
 </style></head>
 <body>
@@ -35,12 +43,22 @@
 <div class="side l" id="sl"></div>
 <div class="side r" id="sr"></div>
 <div class="reel" id="reel"></div>
+<div class="wins"><div class="pill hot lbl">🏆 Tonight's winners</div><div class="track" id="wt"></div></div>
 
 <script src="assets/winners.js"></script>
 <script src="assets/comps.js"></script>
+<script src="assets/live-state.js"></script>
 <script src="assets/pawsome.js"></script>
 <script>
   Pawsome.reel(document.getElementById('reel'), 200);
+  PawsomeLive.watch(s => {
+    const W = s.winners; document.body.classList.toggle('haswins', W.length > 0);
+    if (!W.length) return;
+    let cards = W.map(w => `<div class="wcard"><b>${w.name}</b><span>${w.prize}</span></div>`).join('');
+    while (cards.length && (cards.match(/wcard/g)||[]).length < 6) cards += cards;  // fill the width
+    document.getElementById('wt').innerHTML = cards + cards;
+    document.getElementById('wt').style.setProperty('--speed', Math.max(25, W.length * 8) + 's');
+  }, 1500);
   // New comps launching tonight (signed off on the launch calendar), split across both sides
   const N = (window.PAWSOME_NEW || []).slice(0, 6);
   if (!N.length) document.body.classList.add('nonew');
