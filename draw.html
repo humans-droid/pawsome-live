@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Draw layout</title>
 <link rel="stylesheet" href="assets/pawsome.css">
 <style>
-  /* Layouts: draw.html (reveal page), draw.html?layout=comps (scrolling comps board), draw.html?layout=web (website tour) */
+  /* Layouts: draw.html (reveal page), ?layout=chat (Jess big, Marcus small), ?layout=comps (scrolling comps board), ?layout=web (website tour) */
   #bg{position:absolute;inset:0}
   .frame{position:absolute;border:10px solid #fff;border-radius:34px;box-shadow:0 0 0 8px var(--hot),0 18px 30px rgba(91,26,60,.3)}
   .name{position:absolute;left:24px;bottom:-26px;font-size:34px;padding:10px 30px 8px}
@@ -88,6 +88,10 @@
       marcus: {x:40,  y:490, w:720,  h:405, label:'MARCUS'},
       main:   {x:800, y:40,  w:1080, h:855, label:'🛍️ ALL OUR COMPS', board:true}
     },
+    chat: {
+      jess:   {x:40,  y:40,  w:1840, h:870, label:'JESS', labelRight:true},
+      marcus: {x:80,  y:600, w:460,  h:259, label:'MARCUS', small:true}
+    },
     web: {
       main:   {x:40,   y:40,  w:1380, h:870, label:'🛍️ PAWSOMECOMPS.COM', hole:true},
       jess:   {x:1460, y:40,  w:420,  h:236, label:'JESS', small:true},
@@ -104,7 +108,7 @@
   c.fillStyle = grd; c.fillRect(0,0,1920,1080);
   c.fillStyle = 'rgba(243,104,165,.18)';
   for (let y=20;y<1080;y+=120) for (let x=(y/120%2)*60;x<1920;x+=120){ c.beginPath(); c.arc(x,y,10,0,7); c.fill(); }
-  c.globalCompositeOperation = 'destination-out';
+  c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000';  // fully opaque so the holes are 100% see-through
   for (const k of ['jess','marcus','main']){ const r=L[k]; if (!r || (k==='main' && !r.hole)) continue; c.beginPath(); c.roundRect(r.x,r.y,r.w,r.h,26); c.fill(); }
 
   const F = document.getElementById('frames');
@@ -117,7 +121,7 @@
     d.className = 'frame' + (r.small ? ' small' : ''); place(d, r, 10);
     d.innerHTML = k === 'main'
       ? `<div class="pill hot tab">${r.label}</div>`
-      : `<div class="pill name">${r.label}</div><div class="bow">🎀</div>`;
+      : `<div class="pill name"${r.labelRight ? ' style="left:auto;right:24px"' : ''}>${r.label}</div><div class="bow"${r.labelRight ? ' style="right:auto;left:30px"' : ''}>🎀</div>`;
     F.appendChild(d);
   }
 
