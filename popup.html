@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Pop-up</title>
 <link rel="stylesheet" href="assets/pawsome.css">
 <style>
-  /* Transparent overlay. ?type=winner | freebie | share | lastcall */
+  /* Transparent overlay. ?type=winner | drumroll | freebie | share | lastcall   (&sound=0 to mute, &vol=0.6 to set volume) */
   .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
   .burst{background:var(--hot);border:14px solid #fff;border-radius:60px;padding:50px 90px 30px;box-shadow:0 24px 0 rgba(91,26,60,.3)}
   .burst h1{font-size:170px;color:#fff;text-shadow:0 10px 0 rgba(91,26,60,.25)}
@@ -26,11 +26,18 @@
   const P = Pawsome, type = P.param('type','winner'), root = document.getElementById('root');
   const T = {
     winner:   {big:true,  h:'WINNER!',            p:'🎉 Congratulations! 🎉',              confetti:true},
+    drumroll: {big:false, ico:'🥁', h:'DRUMROLL PLEASE…',  p:'Who\'s our next Pawsome winner? 👀', hold:'3.6s'},
     freebie:  {big:false, ico:'🎟️', h:'FREE TICKETS ADDED!', p:'Keep those orders coming – more freebies to go 👀'},
     share:    {big:false, ico:'📣', h:'SHARE THE LIVE!',     p:'Comment SHARED – we could add a free ticket'},
     lastcall: {big:false, ico:'⏰', h:'FINAL CALL!',         p:'Last chance for tickets before the next draw'}
   }[type] || {};
   if (P.param('text')) T.p = P.param('text');
+  if (T.hold) document.documentElement.style.setProperty('--hold', T.hold);
+  // Sound effect (plays through OBS when "Control audio via OBS" is ticked)
+  if (P.param('sound','1') !== '0'){
+    const a = new Audio('assets/sfx/' + type + '.mp3'); a.volume = Math.min(1, +P.param('vol', 0.8));
+    a.play().catch(() => {});
+  }
   root.innerHTML = T.big
     ? `<div class="card in"><div class="burst"><h1 class="display">${T.h}</h1><p>${T.p}</p></div></div>`
     : `<div class="banner"><div class="ico wiggle">${T.ico}</div><div><h2>${T.h}</h2><p>${T.p}</p></div></div>`;

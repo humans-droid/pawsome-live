@@ -30,6 +30,7 @@ Keep your existing mic and music sources and add them to each scene as before.
 
 ### Scene 3 · DRAW – order of sources (top of the list = front)
 1. `Winner pop-up` – Browser `…/popup.html?type=winner` (hidden 👁 until needed)
+1. `Drumroll pop-up` – Browser `…/popup.html?type=drumroll` (hidden) – fire it just before you reveal
 2. `Free tickets pop-up` – Browser `…/popup.html?type=freebie` (hidden)
 3. `Share pop-up` – Browser `…/popup.html?type=share` (hidden)
 4. `Last call pop-up` – Browser `…/popup.html?type=lastcall` (hidden)
@@ -61,8 +62,9 @@ Want Marcus on top and Jess underneath? Use `…/draw.html?swap=1` and swap the 
 | Free tickets added | F2 | Shift+F2 |
 | Share the live | F3 | Shift+F3 |
 | Last call | F4 | Shift+F4 |
+| Drumroll | F5 | Shift+F5 |
 
-Each one animates in, stays about 7 seconds, then fades out by itself. Press *Hide* afterwards so it's ready to play again next time.
+Each one animates in with its own sound effect (drumroll, fanfare + applause, ka-ching, whoosh, ding-dong), stays about 7 seconds, then fades out by itself. Add `&sound=0` to a link to mute it or `&vol=0.5` to make it quieter. Press *Hide* afterwards so it's ready to play again next time.
 
 Want different wording? Add `&text=Your words here` to the end of the link, e.g. `…/popup.html?type=freebie&text=10 free tickets on the Stanley!`
 
