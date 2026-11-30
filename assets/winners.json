@@ -1,82 +1,98 @@
 [
  {
-  "name": "Lando",
-  "prize": "MacBook",
-  "img": "assets/winners/lando-mac-book.jpg"
+  "name": "George P",
+  "prize": "Chaos Rising Pokémon Bundle",
+  "kind": "person",
+  "img": "assets/winners/george-p-chaos-rising-pok-mon-bundle.jpg"
+ },
+ {
+  "name": "Katie R",
+  "prize": "New iPhone",
+  "kind": "person",
+  "img": "assets/winners/katie-r-new-iphone.jpg"
+ },
+ {
+  "name": "JDog",
+  "prize": "Loungefly Blind Box",
+  "kind": "person",
+  "img": "assets/winners/jdog-loungefly-blind-box.jpg"
+ },
+ {
+  "name": "Fiona A",
+  "prize": "Switch 2 & Game for 7p",
+  "kind": "person",
+  "img": "assets/winners/fiona-a-switch-2-game-for-7p.jpg"
+ },
+ {
+  "name": "Tiago P",
+  "prize": "Toilet Plunger 🪠",
+  "kind": "person",
+  "img": "assets/winners/tiago-p-toilet-plunger.jpg"
+ },
+ {
+  "name": "Michaela P",
+  "prize": "Jellycats for Days",
+  "kind": "person",
+  "img": "assets/winners/michaela-p-jellycats-for-days.jpg"
  },
  {
   "name": "Lilo",
-  "prize": "Sweets",
-  "img": "assets/winners/lilo-sweets.jpg"
+  "prize": "10kg of Sweets",
+  "kind": "dog",
+  "img": "assets/winners/lilo-10kg-of-sweets.jpg"
  },
  {
-  "name": "Peanut",
-  "prize": "Record Player",
-  "img": "assets/winners/peanut-record-player.jpg"
+  "name": "Lando",
+  "prize": "MacBook Air",
+  "kind": "dog",
+  "img": "assets/winners/lando-macbook-air.jpg"
+ },
+ {
+  "name": "Monty",
+  "prize": "£600 Shark Bundle",
+  "kind": "dog",
+  "img": "assets/winners/monty-600-shark-bundle.jpg"
+ },
+ {
+  "name": "Bertie",
+  "prize": "All the Stanleys",
+  "kind": "dog",
+  "img": "assets/winners/bertie-all-the-stanleys.jpg"
  },
  {
   "name": "Nala",
   "prize": "Harness",
-  "img": "assets/winners/nala-harness.jpg"
+  "img": "assets/winners/nala-harness.jpg",
+  "kind": "dog"
  },
  {
   "name": "Goose",
   "prize": "Jellycat",
-  "img": "assets/winners/goose-jellycat.jpg"
+  "img": "assets/winners/goose-jellycat.jpg",
+  "kind": "dog"
  },
  {
   "name": "Brooke & Willow",
   "prize": "Jumper",
-  "img": "assets/winners/brooke-willow-jumper.jpg"
- },
- {
-  "name": "Chewy",
-  "prize": "MacBook",
-  "img": "assets/winners/chewy-mac-book.jpg"
- },
- {
-  "name": "Monty",
-  "prize": "Shark Bundle",
-  "img": "assets/winners/monty-shark-bundle.jpg"
- },
- {
-  "name": "Lenny",
-  "prize": "Drying Robe",
-  "img": "assets/winners/lenny-drying-robe.jpg"
+  "img": "assets/winners/brooke-willow-jumper.jpg",
+  "kind": "dog"
  },
  {
   "name": "Obi",
   "prize": "Book Bundle",
-  "img": "assets/winners/obi-book-bundle.jpg"
+  "img": "assets/winners/obi-book-bundle.jpg",
+  "kind": "dog"
  },
  {
   "name": "Kimmy B",
   "prize": "Coffee Machine",
-  "img": "assets/winners/kimmy-b-coffee-machine.jpg"
- },
- {
-  "name": "Charlie & Daisy",
-  "prize": "Kindle",
-  "img": "assets/winners/charlie-daisy-kindle.jpg"
- },
- {
-  "name": "Teddy",
-  "prize": "Towels",
-  "img": "assets/winners/teddy-towels.jpg"
- },
- {
-  "name": "Bruno & Belle",
-  "prize": "Jellycats",
-  "img": "assets/winners/bruno-belle-jellycats.jpg"
- },
- {
-  "name": "Willow",
-  "prize": "Summer Fridays",
-  "img": "assets/winners/willow-summer-fridays.jpg"
+  "img": "assets/winners/kimmy-b-coffee-machine.jpg",
+  "kind": "person"
  },
  {
   "name": "Padme",
   "prize": "Jellycat",
-  "img": "assets/winners/padme-jellycat.jpg"
+  "img": "assets/winners/padme-jellycat.jpg",
+  "kind": "dog"
  }
 ]

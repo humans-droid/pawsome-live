@@ -27,9 +27,17 @@
     setInterval(() => { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); }, ms || 4500);
   };
 
+  // Winners shuffled, alternating people and dogs so every screen shows a mix
+  P.mixed = function(){
+    const all = (window.PAWSOME_WINNERS || []).slice().sort(() => Math.random() - .5);
+    const ppl = all.filter(w => w.kind === 'person'), dogs = all.filter(w => w.kind !== 'person'), out = [];
+    while (ppl.length || dogs.length){ if (ppl.length) out.push(ppl.shift()); if (dogs.length) out.push(dogs.shift()); }
+    return out;
+  };
+
   // Builds a scrolling winners reel into a .reel element
   P.reel = function(el, width){
-    const list = (window.PAWSOME_WINNERS || []).slice().sort(() => Math.random() - .5);
+    const list = P.mixed();
     const track = document.createElement('div'); track.className = 'track';
     const card = w => `<figure class="polaroid" style="width:${width||210}px"><img src="${w.img}" alt=""><figcaption>${w.name}<b>${w.prize}</b></figcaption></figure>`;
     track.innerHTML = list.map(card).join('') + list.map(card).join(''); // doubled for seamless loop
