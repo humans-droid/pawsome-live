@@ -2,26 +2,53 @@
 <html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Outro</title>
 <link rel="stylesheet" href="assets/pawsome.css">
 <style>
-  .center{position:absolute;left:0;right:0;top:80px;text-align:center}
-  .center .logo{width:280px;margin:0 auto 30px}
-  h1{font-size:132px}
-  .deal{margin:44px auto 0;font-size:50px;padding:20px 50px}
-  .deal b{font-family:"Luckiest";color:var(--gold);font-size:56px;margin:0 6px}
-  .congrats{margin-top:40px;font-size:44px;font-weight:700;color:#fff;line-height:1.25}
-  .lyb{position:absolute;left:50%;top:690px;transform:translateX(-50%) rotate(-4deg);font-size:120px;white-space:nowrap}
+  .logo-a{position:absolute;left:50%;top:44px;width:260px;transform:translateX(-50%)}
+  h1{position:absolute;left:470px;right:470px;top:150px;text-align:center;font-size:116px}
+  .deal{position:absolute;left:50%;top:418px;transform:translateX(-50%);font-size:38px;padding:16px 40px;white-space:nowrap}
+  .deal b{font-family:"Luckiest";color:var(--gold);font-size:44px;margin:0 6px;-webkit-text-stroke:1px var(--hot)}
+  .congrats{position:absolute;left:470px;right:470px;top:520px;text-align:center;font-size:40px;font-weight:700;color:#fff;line-height:1.25}
+  .lyb{position:absolute;left:50%;top:660px;transform:translateX(-50%) rotate(-4deg);font-size:104px;white-space:nowrap}
   .reel{top:850px;height:330px}
+
+  /* New comps launching tonight – left and right columns */
+  .side{position:absolute;top:60px;width:400px;display:flex;flex-direction:column;gap:20px}
+  .side.l{left:40px}.side.r{right:40px}
+  .side .head{align-self:center;font-size:30px;padding:12px 30px}
+  .nc{background:#fff;border-radius:26px;padding:18px 22px;box-shadow:0 10px 0 rgba(91,26,60,.25);text-align:center}
+  .nc .ty{font-size:18px;font-weight:700;color:#fff;background:var(--hot);border-radius:999px;padding:4px 14px;display:inline-block;letter-spacing:1px;text-transform:uppercase}
+  .nc h3{font-size:30px;line-height:1.08;margin:10px 0 8px;color:var(--plum)}
+  .nc .val{font-family:"Luckiest";font-size:30px;color:var(--hot);padding-top:4px}
+  .side.l .nc:nth-child(even){transform:rotate(-1.5deg)} .side.l .nc:nth-child(odd){transform:rotate(1.2deg)}
+  .side.r .nc:nth-child(even){transform:rotate(1.5deg)}  .side.r .nc:nth-child(odd){transform:rotate(-1.2deg)}
+  body.nonew h1,body.nonew .congrats{left:200px;right:200px}
+  body.nonew .deal{top:330px} body.nonew .congrats{top:440px} body.nonew .lyb{top:600px}
 </style></head>
 <body>
 <div class="bg hotbg"></div>
-<section class="center">
-  <img class="logo white pop" src="assets/logo.svg" alt="Pawsome Competitions">
-  <h1 class="display stroke-w pop" style="animation-delay:.2s">Thank you for joining!</h1>
-  <div class="pill deal pop" style="animation-delay:.5s">🆕 New comps live now – discount for <b>30 mins</b> only!</div>
-  <div class="congrats">Congrats to tonight's winners 🏆<br>and good luck this week!</div>
-</section>
+
+<img class="logo white logo-a" src="assets/logo.svg" alt="Pawsome Competitions">
+<h1 class="display stroke-w">Thank you for joining!</h1>
+<div class="pill deal">🆕 New comps live now – discount for <b>30 mins</b> only!</div>
+<div class="congrats">Congrats to tonight's winners 🏆<br>and good luck this week!</div>
 <div class="lyb"><div class="display stroke float">Love you byeeee! 💖</div></div>
+
+<div class="side l" id="sl"></div>
+<div class="side r" id="sr"></div>
 <div class="reel" id="reel"></div>
+
 <script src="assets/winners.js"></script>
+<script src="assets/comps.js"></script>
 <script src="assets/pawsome.js"></script>
-<script>Pawsome.reel(document.getElementById('reel'), 200);</script>
+<script>
+  Pawsome.reel(document.getElementById('reel'), 200);
+  // New comps launching tonight (signed off on the launch calendar), split across both sides
+  const N = (window.PAWSOME_NEW || []).slice(0, 6);
+  if (!N.length) document.body.classList.add('nonew');
+  else {
+    const card = (c,i) => `<div class="nc pop" style="animation-delay:${.4+i*.15}s"><span class="ty">${c.type}</span><h3>${c.title}</h3><div class="val">${c.value}</div></div>`;
+    const half = Math.ceil(N.length / 2);
+    document.getElementById('sl').innerHTML = '<div class="pill hot head">✨ New tonight</div>' + N.slice(0, half).map(card).join('');
+    document.getElementById('sr').innerHTML = '<div class="pill hot head">✨ New tonight</div>' + N.slice(half).map((c,i)=>card(c,i+half)).join('');
+  }
+</script>
 </body></html>

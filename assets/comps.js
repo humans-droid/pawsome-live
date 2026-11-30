@@ -114,3 +114,6 @@ window.PAWSOME_TONIGHT = [
   "price": "£4.97"
  }
 ];
+
+// New comps launching tonight at 9:30pm – only ones signed off on the LAUNCH CALENDAR. Shown on the outro.
+window.PAWSOME_NEW = [];

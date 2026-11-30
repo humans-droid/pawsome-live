@@ -72,4 +72,4 @@ Want different wording? Add `&text=Your words here` to the end of the link, e.g.
 - **Skip the intro video:** `…/live.html?intro=0`
 
 ## Each week
-Only the comps change: the 3 headline cards and the scrolling "Tonight's draws" list (pre-live, going-live and BRB screens), both in assets/comps.js. Ask Claude to refresh them (it takes a couple of minutes), or set up the weekly scheduled task that does it on Wednesday mornings.
+Only the comps change: the 3 headline cards and the scrolling "Tonight's draws" list (pre-live, going-live and BRB screens), plus the "New tonight" comps on the outro (signed-off launches from the LAUNCH CALENDAR), all in assets/comps.js. Ask Claude to refresh them (it takes a couple of minutes), or set up the weekly scheduled task that does it on Wednesday mornings.
