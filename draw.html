@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Draw layout</title>
+<link rel="stylesheet" href="assets/pawsome.css">
+<style>
+  /* Holes where OBS shows the cameras and the reveal page (see SETUP.md for exact positions) */
+  #bg{position:absolute;inset:0}
+  .frame{position:absolute;border:10px solid #fff;border-radius:34px;box-shadow:0 0 0 8px var(--hot),0 18px 30px rgba(91,26,60,.3)}
+  .name{position:absolute;left:24px;bottom:-30px;font-size:34px;padding:10px 30px 8px}
+  .reveal-tab{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:32px;padding:10px 34px 8px;white-space:nowrap}
+  .bow{position:absolute;top:-46px;font-size:64px;filter:drop-shadow(0 4px 0 rgba(91,26,60,.25))}
+  .bar{position:absolute;left:40px;right:40px;bottom:30px;height:96px;background:#fff;border-radius:999px;display:flex;align-items:center;
+       box-shadow:0 0 0 8px var(--hot),0 14px 0 rgba(91,26,60,.25);overflow:hidden}
+  .bar .logo-box{background:var(--hot);height:100%;padding:0 40px;display:flex;align-items:center;border-radius:999px}
+  .bar .logo-box img{height:56px}
+  .bar .rotator{flex:1;font-size:38px;font-weight:700;color:var(--hot);height:1.2em;margin-left:40px}
+  .bar .lyb{font-family:"Luckiest";font-size:38px;color:#fff;background:var(--pink);height:100%;display:flex;align-items:center;padding:8px 40px 0;border-radius:999px}
+</style></head>
+<body>
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div id="frames"></div>
+
+<div class="bar">
+  <div class="logo-box"><img class="white" src="assets/logo.svg" alt="" style="filter:brightness(0) invert(1)"></div>
+  <div class="rotator" id="msg">
+    <span>🔮 Get your manifests in the chat!</span>
+    <span>📣 Share the live &amp; comment SHARED for a chance of a free ticket</span>
+    <span>🎟️ Final chance for tickets – good luck everyone!</span>
+    <span>🐾 Drop your dog's name in the chat</span>
+    <span>💖 Remember to say Love You Bye!</span>
+  </div>
+  <div class="lyb">Love you bye 💖</div>
+</div>
+
+<script>window.PAWSOME_NOSNOW=true</script>
+<script src="assets/pawsome.js"></script>
+<script>
+  // Layout – the same numbers go into OBS (Edit Transform) for each camera / window source.
+  const L = {
+    jess:   {x:40,  y:40,  w:720,  h:405, label:'JESS'},
+    marcus: {x:40,  y:490, w:720,  h:405, label:'MARCUS'},
+    reveal: {x:800, y:40,  w:1080, h:855, label:'🎉 REVEAL THE WINNER'}
+  };
+  // ?swap=1 puts Marcus on top and Jess underneath
+  if (Pawsome.param('swap','0') === '1'){ const y=L.jess.y; L.jess.y=L.marcus.y; L.marcus.y=y; }
+
+  // Background with see-through holes
+  const c = document.getElementById('bg').getContext('2d');
+  const grd = c.createLinearGradient(0,0,1920,1080); grd.addColorStop(0,'#FFE6F1'); grd.addColorStop(1,'#FFC4DE');
+  c.fillStyle = grd; c.fillRect(0,0,1920,1080);
+  c.fillStyle = 'rgba(243,104,165,.18)';
+  for (let y=20;y<1080;y+=120) for (let x=(y/120%2)*60;x<1920;x+=120){ c.beginPath(); c.arc(x,y,10,0,7); c.fill(); }
+  c.globalCompositeOperation = 'destination-out';
+  for (const k in L){ const r=L[k]; c.beginPath(); c.roundRect(r.x,r.y,r.w,r.h,26); c.fill(); }
+
+  // Frames + labels
+  const F = document.getElementById('frames');
+  for (const k in L){
+    const r = L[k], d = document.createElement('div');
+    d.className = 'frame'; Object.assign(d.style,{left:(r.x-10)+'px',top:(r.y-10)+'px',width:(r.w+20)+'px',height:(r.h+20)+'px'});
+    d.innerHTML = k === 'reveal'
+      ? `<div class="pill hot reveal-tab">${r.label}</div>`
+      : `<div class="pill name">${r.label}</div><div class="bow" style="right:30px">🎀</div>`;
+    F.appendChild(d);
+  }
+  Pawsome.rotate(document.getElementById('msg'), 6000);
+</script>
+</body></html>

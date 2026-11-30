@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Pre-live</title>
+<link rel="stylesheet" href="assets/pawsome.css">
+<style>
+  .left{position:absolute;left:90px;top:56px;width:880px}
+  .left .logo{width:270px;margin-bottom:26px}
+  .tag{margin-bottom:22px}
+  h1{font-size:122px;white-space:nowrap}
+  .golive{margin-top:34px;display:flex;align-items:center;gap:30px}
+  .golive .lbl{font-size:42px;font-weight:700;line-height:1.05;color:var(--plum)}
+  .golive .timer{font-size:128px}
+  .msg{margin-top:34px;font-size:36px;font-weight:700;color:var(--hot)}
+  .right{position:absolute;left:1010px;top:76px;width:840px}
+  .right h2{font-size:64px;margin:0 0 46px 10px}
+  .cards{display:flex;gap:28px}
+  .cards .comp:nth-child(1){transform:rotate(-2deg)}
+  .cards .comp:nth-child(2){transform:translateY(24px) rotate(1.5deg)}
+  .cards .comp:nth-child(3){transform:rotate(-1deg)}
+  .reel{bottom:0;height:330px}
+  .stats{position:absolute;right:70px;top:688px;display:flex;gap:16px}
+  .reel-lbl{position:absolute;left:90px;top:688px;font-size:26px}
+</style></head>
+<body>
+<div class="bg"></div>
+
+<section class="left">
+  <img class="logo pop" src="assets/logo.svg" alt="Pawsome Competitions">
+  <div class="tag pill hot pop">🎬 PRE-LIVE-LIVE</div>
+  <h1 class="display stroke">Pawsome Live</h1>
+  <div class="golive">
+    <div class="lbl">Draws<br>start in</div>
+    <div class="timer" id="t">10:00</div>
+  </div>
+  <div class="msg rotator" id="msg">
+    <span>✨ Grab your final tickets!</span>
+    <span>📣 Share the live for freebies!</span>
+    <span>💬 Comment SHARED &amp; we could add a free ticket</span>
+    <span>👋 Say hi in the chat – where are you watching from?</span>
+    <span>🔮 Get your manifests in the chat!</span>
+  </div>
+</section>
+
+<section class="right">
+  <h2 class="display stroke">🔥 Ending tonight</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<div class="chip reel-lbl">🐾 Real Pawsome winners</div>
+<div class="stats">
+  <div class="chip">💸 £550,000+ in prizes sent</div>
+  <div class="chip">⭐ 4.9 on Trustpilot · 400+ reviews</div>
+</div>
+<div class="reel" id="reel"></div>
+
+<script src="assets/winners.js"></script>
+<script src="assets/comps.js"></script>
+<script src="assets/pawsome.js"></script>
+<script>
+  const P = Pawsome;
+  const t = document.getElementById('t');
+  P.countdown(t, +P.param('min', 10), () => { t.textContent = 'ANY SEC!'; t.style.fontSize = '120px'; });
+  P.rotate(document.getElementById('msg'), 4500);
+  P.reel(document.getElementById('reel'), 215);
+  document.getElementById('cards').innerHTML = (window.PAWSOME_COMPS || []).slice(0,3).map((c,i) =>
+    `<div class="comp pop" style="animation-delay:${.3+i*.2}s"><div class="price">${c.price}</div><img src="${c.img}" alt=""><h3>${c.title}</h3><div class="type">${c.type}</div></div>`).join('');
+</script>
+</body></html>

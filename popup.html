@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Pop-up</title>
+<link rel="stylesheet" href="assets/pawsome.css">
+<style>
+  /* Transparent overlay. ?type=winner | freebie | share | lastcall */
+  .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+  .burst{background:var(--hot);border:14px solid #fff;border-radius:60px;padding:50px 90px 30px;box-shadow:0 24px 0 rgba(91,26,60,.3)}
+  .burst h1{font-size:170px;color:#fff;text-shadow:0 10px 0 rgba(91,26,60,.25)}
+  .burst p{font-size:54px;font-weight:700;color:#fff;margin-top:6px}
+  .in{animation:bounceIn 1s cubic-bezier(.2,1.6,.4,1) both,out .6s ease-in forwards var(--hold,6.5s)}
+  @keyframes bounceIn{from{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}}
+  @keyframes out{to{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+  .banner{position:absolute;right:60px;top:60px;background:#fff;border-radius:40px;padding:26px 46px 22px;display:flex;gap:26px;align-items:center;
+          box-shadow:0 0 0 10px var(--hot),0 18px 0 rgba(91,26,60,.3);animation:slide .8s cubic-bezier(.2,1.4,.4,1) both,slideout .6s ease-in forwards var(--hold,6.5s)}
+  .banner .ico{font-size:96px}
+  .banner h2{font-family:"Luckiest";font-size:72px;color:var(--hot);line-height:1;padding-top:8px}
+  .banner p{font-size:34px;font-weight:600}
+  @keyframes slide{from{transform:translateX(900px)}}
+  @keyframes slideout{to{transform:translateX(900px)}}
+</style></head>
+<body>
+<div id="root"></div>
+<script>window.PAWSOME_NOSNOW=true</script>
+<script src="assets/pawsome.js"></script>
+<script>
+  const P = Pawsome, type = P.param('type','winner'), root = document.getElementById('root');
+  const T = {
+    winner:   {big:true,  h:'WINNER!',            p:'🎉 Congratulations! 🎉',              confetti:true},
+    freebie:  {big:false, ico:'🎟️', h:'FREE TICKETS ADDED!', p:'Keep those orders coming – more freebies to go 👀'},
+    share:    {big:false, ico:'📣', h:'SHARE THE LIVE!',     p:'Comment SHARED – we could add a free ticket'},
+    lastcall: {big:false, ico:'⏰', h:'FINAL CALL!',         p:'Last chance for tickets before the next draw'}
+  }[type] || {};
+  if (P.param('text')) T.p = P.param('text');
+  root.innerHTML = T.big
+    ? `<div class="card in"><div class="burst"><h1 class="display">${T.h}</h1><p>${T.p}</p></div></div>`
+    : `<div class="banner"><div class="ico wiggle">${T.ico}</div><div><h2>${T.h}</h2><p>${T.p}</p></div></div>`;
+  if (T.confetti){ P.confetti(260); setTimeout(()=>P.confetti(160), 1200); }
+</script>
+</body></html>

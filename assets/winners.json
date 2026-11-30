@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Lando",
+  "prize": "MacBook",
+  "img": "assets/winners/lando-mac-book.jpg"
+ },
+ {
+  "name": "Lilo",
+  "prize": "Sweets",
+  "img": "assets/winners/lilo-sweets.jpg"
+ },
+ {
+  "name": "Peanut",
+  "prize": "Record Player",
+  "img": "assets/winners/peanut-record-player.jpg"
+ },
+ {
+  "name": "Nala",
+  "prize": "Harness",
+  "img": "assets/winners/nala-harness.jpg"
+ },
+ {
+  "name": "Goose",
+  "prize": "Jellycat",
+  "img": "assets/winners/goose-jellycat.jpg"
+ },
+ {
+  "name": "Brooke & Willow",
+  "prize": "Jumper",
+  "img": "assets/winners/brooke-willow-jumper.jpg"
+ },
+ {
+  "name": "Chewy",
+  "prize": "MacBook",
+  "img": "assets/winners/chewy-mac-book.jpg"
+ },
+ {
+  "name": "Monty",
+  "prize": "Shark Bundle",
+  "img": "assets/winners/monty-shark-bundle.jpg"
+ },
+ {
+  "name": "Lenny",
+  "prize": "Drying Robe",
+  "img": "assets/winners/lenny-drying-robe.jpg"
+ },
+ {
+  "name": "Obi",
+  "prize": "Book Bundle",
+  "img": "assets/winners/obi-book-bundle.jpg"
+ },
+ {
+  "name": "Kimmy B",
+  "prize": "Coffee Machine",
+  "img": "assets/winners/kimmy-b-coffee-machine.jpg"
+ },
+ {
+  "name": "Charlie & Daisy",
+  "prize": "Kindle",
+  "img": "assets/winners/charlie-daisy-kindle.jpg"
+ },
+ {
+  "name": "Teddy",
+  "prize": "Towels",
+  "img": "assets/winners/teddy-towels.jpg"
+ },
+ {
+  "name": "Bruno & Belle",
+  "prize": "Jellycats",
+  "img": "assets/winners/bruno-belle-jellycats.jpg"
+ },
+ {
+  "name": "Willow",
+  "prize": "Summer Fridays",
+  "img": "assets/winners/willow-summer-fridays.jpg"
+ },
+ {
+  "name": "Padme",
+  "prize": "Jellycat",
+  "img": "assets/winners/padme-jellycat.jpg"
+ }
+]

@@ -1,0 +1,91 @@
+/* Pawsome Live – shared styles for every OBS screen (1920x1080) */
+@font-face{font-family:"Fredoka";font-weight:500;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:600;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Luckiest";font-weight:400;src:url(fonts/luckiest-guy-latin-400-normal.woff2) format("woff2")}
+
+:root{
+  --pink:#F368A5;      /* logo pink */
+  --hot:#EC2D8C;       /* hot pink accent */
+  --blush:#FFE6F1;     /* soft background */
+  --candy:#FFC4DE;
+  --plum:#5B1A3C;      /* dark text */
+  --white:#fff;
+  --gold:#FFD34E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Fredoka",system-ui,sans-serif;color:var(--plum);background:transparent;-webkit-font-smoothing:antialiased}
+
+/* ---------- backgrounds ---------- */
+.bg{position:absolute;inset:0;background:var(--blush);overflow:hidden}
+.bg::before{content:"";position:absolute;inset:-200px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23F368A5' fill-opacity='.16'%3E%3Cellipse cx='40' cy='52' rx='14' ry='12'/%3E%3Cellipse cx='22' cy='34' rx='6' ry='8'/%3E%3Cellipse cx='35' cy='26' rx='6' ry='8'/%3E%3Cellipse cx='48' cy='26' rx='6' ry='8'/%3E%3Cellipse cx='60' cy='35' rx='6' ry='8'/%3E%3Cpath d='M120 128c-9-7-18-13-18-22a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 9-9 15-18 22z'/%3E%3C/g%3E%3C/svg%3E");
+  animation:drift 40s linear infinite;transform:rotate(-8deg)}
+.bg.hotbg{background:radial-gradient(circle at 30% 20%,#ff8cc0 0,var(--hot) 55%,#c5126f 100%)}
+.bg.hotbg::before{filter:brightness(4) saturate(0);opacity:.35}
+@keyframes drift{to{background-position:320px 160px}}
+
+/* ---------- type ---------- */
+.display{font-family:"Luckiest",sans-serif;letter-spacing:2px;line-height:.92;text-transform:uppercase}
+.stroke{color:var(--hot);-webkit-text-stroke:0;text-shadow:
+  0 6px 0 #fff,6px 0 0 #fff,-6px 0 0 #fff,0 -6px 0 #fff,4px 4px 0 #fff,-4px 4px 0 #fff,4px -4px 0 #fff,-4px -4px 0 #fff,
+  0 16px 0 rgba(91,26,60,.18)}
+.stroke-w{color:#fff;text-shadow:0 5px 0 var(--hot),5px 0 0 var(--hot),-5px 0 0 var(--hot),0 -5px 0 var(--hot),4px 4px 0 var(--hot),-4px 4px 0 var(--hot),4px -4px 0 var(--hot),-4px -4px 0 var(--hot),0 14px 0 rgba(91,26,60,.25)}
+
+.logo{display:block;height:auto}
+.logo.white{filter:brightness(0) invert(1)}
+
+.pill{display:inline-flex;align-items:center;gap:14px;background:#fff;color:var(--hot);border-radius:999px;
+  padding:14px 34px;font-weight:700;font-size:34px;box-shadow:0 8px 0 rgba(236,45,140,.25)}
+.pill.hot{background:var(--hot);color:#fff;box-shadow:0 8px 0 rgba(91,26,60,.25)}
+.chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:10px 24px;
+  font-weight:600;font-size:24px;color:var(--plum)}
+
+/* ---------- timer ---------- */
+.timer{font-family:"Luckiest",sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:var(--hot);
+  border:10px solid #fff;border-radius:48px;padding:26px 56px 10px;box-shadow:0 18px 0 rgba(91,26,60,.22);display:inline-block;letter-spacing:4px}
+.timer.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* ---------- rotating message ---------- */
+.rotator{position:relative;height:1.3em;overflow:visible}
+.rotator > span{position:absolute;top:0;left:0;right:0;opacity:0;transform:translateY(30px);transition:all .6s cubic-bezier(.2,1.4,.4,1);white-space:nowrap}
+.rotator > span.on{opacity:1;transform:none}
+.rotator.mid > span{text-align:center}
+
+/* ---------- polaroids / winners reel ---------- */
+.polaroid{background:#fff;padding:12px 12px 0;border-radius:10px;box-shadow:0 14px 30px rgba(91,26,60,.25);flex:0 0 auto}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.polaroid figcaption{font-weight:700;color:var(--plum);text-align:center;padding:10px 4px 12px;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.polaroid figcaption b{display:block;color:var(--hot);font-weight:600;font-size:.8em;overflow:hidden;text-overflow:ellipsis}
+.polaroid figcaption{line-height:1.1}
+.reel{position:absolute;left:0;right:0;overflow:hidden}
+.reel .track{display:flex;gap:34px;width:max-content;animation:scroll var(--speed,90s) linear infinite;padding:20px 0 30px}
+.reel .polaroid:nth-child(odd){transform:rotate(-3deg)}
+.reel .polaroid:nth-child(even){transform:rotate(3deg) translateY(10px)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- comp cards ---------- */
+.comp{background:#fff;border-radius:30px;padding:14px;box-shadow:0 14px 0 rgba(236,45,140,.22);width:270px;position:relative}
+.comp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}
+.comp .price{position:absolute;top:-22px;right:-18px;background:var(--gold);color:var(--plum);font-family:"Luckiest";font-size:38px;
+  padding:16px 18px 8px;border-radius:999px;border:6px solid #fff;transform:rotate(8deg);box-shadow:0 6px 0 rgba(91,26,60,.2)}
+.comp h3{font-size:28px;font-weight:700;text-align:center;line-height:1.05;margin:12px 0 2px;color:var(--plum)}
+.comp .type{text-align:center;font-weight:600;color:var(--hot);font-size:20px;text-transform:uppercase;letter-spacing:1px}
+
+/* ---------- entrances ---------- */
+.pop{animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(1deg)}}
+.wiggle{animation:wiggle 2.4s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* ---------- snow (auto in December) ---------- */
+.flake{position:absolute;top:-30px;color:#fff;pointer-events:none;text-shadow:0 0 3px rgba(236,45,140,.9),0 0 10px rgba(236,45,140,.5);animation:fall linear infinite;z-index:50}
+@keyframes fall{to{transform:translate(var(--dx,40px),1140px) rotate(360deg)}}
+
+/* ---------- confetti ---------- */
+.confetti{position:absolute;width:16px;height:26px;top:-40px;z-index:60;border-radius:3px;animation:conf linear forwards}
+@keyframes conf{to{transform:translate(var(--dx),1200px) rotate(var(--r))}}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Be right back</title>
+<link rel="stylesheet" href="assets/pawsome.css">
+<style>
+  .center{position:absolute;left:0;right:0;top:110px;text-align:center}
+  .center .logo{width:300px;margin:0 auto 40px}
+  h1{font-size:200px}
+  .msg{margin:60px auto 0;width:1600px;font-size:52px;font-weight:700;color:var(--hot)}
+  .reel{bottom:-30px;height:330px}
+</style></head>
+<body>
+<div class="bg"></div>
+<section class="center">
+  <img class="logo pop" src="assets/logo.svg" alt="Pawsome Competitions">
+  <h1 class="display stroke wiggle">Back in a sec!</h1>
+  <div class="msg rotator mid" id="msg">
+    <span>🐶 Neegan's double-checking the tickets…</span>
+    <span>🐱 Ted's sat on the keyboard again…</span>
+    <span>😴 Tilly's having a nap – shhh…</span>
+    <span>👀 Top up your basket while you wait!</span>
+    <span>📣 Perfect time to share the live 💖</span>
+  </div>
+</section>
+<div class="reel" id="reel"></div>
+<script src="assets/winners.js"></script>
+<script src="assets/pawsome.js"></script>
+<script>
+  Pawsome.rotate(document.getElementById('msg'), 4000);
+  Pawsome.reel(document.getElementById('reel'), 215);
+</script>
+</body></html>
