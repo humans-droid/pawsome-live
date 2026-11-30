@@ -72,4 +72,4 @@ Want different wording? Add `&text=Your words here` to the end of the link, e.g.
 - **Skip the intro video:** `…/live.html?intro=0`
 
 ## Each week
-Nothing. The headline comps on the pre-live screen are updated automatically every Wednesday.
+Only the 3 headline comps on the pre-live screen change. Ask Claude to refresh them (it takes a couple of minutes), or set up the weekly scheduled task that does it on Wednesday mornings.
