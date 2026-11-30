@@ -69,5 +69,21 @@
     }
   };
 
-  document.addEventListener('DOMContentLoaded', () => P.snow());
+  // Scrolling "tonight's draws" list
+  P.ticker = function(el){
+    const list = window.PAWSOME_TONIGHT || [];
+    if (!list.length){ el.style.display = 'none'; return; }
+    const row = list.map(c => `<span class="item">${c.title}<b>${c.price}</b></span>`).join('');
+    el.querySelector('.win').innerHTML = `<div class="track" style="--speed:${list.length * 6}s">${row}${row}</div>`;
+  };
+
+  // Previewing in a normal browser window: shrink the 1920x1080 canvas to fit. (OBS at 1920x1080 is untouched.)
+  function fit(){
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.body.style.transformOrigin = '0 0';
+    document.body.style.transform = s < 0.999 ? `scale(${s})` : '';
+  }
+  addEventListener('resize', fit);
+
+  document.addEventListener('DOMContentLoaded', () => { P.snow(); fit(); });
 })();

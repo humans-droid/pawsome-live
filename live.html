@@ -2,14 +2,14 @@
 <html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Going live</title>
 <link rel="stylesheet" href="assets/pawsome.css">
 <style>
-  .center{position:absolute;left:0;right:0;top:96px;text-align:center}
-  .center .logo{width:300px;margin:0 auto 26px}
+  .center{position:absolute;left:0;right:0;top:70px;text-align:center}
+  .center .logo{width:280px;margin:0 auto 22px}
   h1{font-size:96px}
-  .timer{font-size:250px;margin-top:40px;padding:40px 90px 14px;border-width:14px;border-radius:70px}
-  .msg{margin:56px auto 0;width:1180px;font-size:38px;font-weight:700;color:#fff}
-  .reel{bottom:-36px;height:300px}
-  .side{position:absolute;top:180px;width:260px}
-  .side .polaroid{width:240px;margin-bottom:30px}
+  .timer{font-size:240px;margin-top:34px;padding:40px 90px 14px;border-width:14px;border-radius:70px}
+  .msg{position:absolute;left:360px;right:360px;top:780px;font-size:38px;font-weight:700;color:#fff}
+  .ticker{top:938px}
+  .side{position:absolute;top:120px;width:240px}
+  .side .polaroid{width:215px;margin-bottom:34px}
   .side.l{left:70px}.side.r{right:70px}
   .side.l .polaroid:nth-child(1){transform:rotate(-7deg)}.side.l .polaroid:nth-child(2){transform:rotate(5deg) translateX(30px)}
   .side.r .polaroid:nth-child(1){transform:rotate(6deg)}.side.r .polaroid:nth-child(2){transform:rotate(-5deg) translateX(-30px)}
@@ -27,18 +27,22 @@
   <img class="logo white pop" src="assets/logo.svg" alt="Pawsome Competitions">
   <h1 class="display stroke-w">We're live in</h1>
   <div class="timer" id="t" style="background:#fff;color:var(--hot);border-color:var(--hot)">05:00</div>
+</section>
   <div class="msg rotator mid" id="msg">
     <span>📣 Share the live &amp; comment SHARED – we could add a free ticket!</span>
     <span>🎟️ Last few minutes to grab tickets for tonight's draws</span>
     <span>👋 Drop a paw in the chat 🐾 so we know you're here</span>
     <span>🔔 Turn on notifications so you never miss a live</span>
   </div>
-</section>
+
+
+<div class="ticker" id="tonight"><div class="lbl">🎟️ Tonight's draws</div><div class="win"></div></div>
 
 <div id="showtime"><h2 class="display stroke pop">It's showtime!</h2></div>
 <video id="intro" playsinline></video>
 
 <script src="assets/winners.js"></script>
+<script src="assets/comps.js"></script>
 <script src="assets/pawsome.js"></script>
 <script>
   const P = Pawsome, W = (window.PAWSOME_WINNERS||[]).slice().sort(()=>Math.random()-.5);
@@ -46,13 +50,14 @@
   document.getElementById('sl').innerHTML = W.slice(0,2).map(card).join('');
   document.getElementById('sr').innerHTML = W.slice(2,4).map(card).join('');
   P.rotate(document.getElementById('msg'), 5000);
+  P.ticker(document.getElementById('tonight'));
 
   // When the timer hits zero: play the sitcom intro if ?intro=1 and the file exists, otherwise a confetti "showtime" card.
   function showtime(){
     const useIntro = P.param('intro','1') === '1';
     const v = document.getElementById('intro');
     const fallback = () => {
-      document.getElementById('main').style.display = 'none';
+      document.getElementById('main').style.display = 'none'; document.getElementById('msg').style.display = 'none';
       document.getElementById('showtime').style.display = 'flex';
       P.confetti(220);
     };
