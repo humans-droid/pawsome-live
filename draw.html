@@ -2,25 +2,48 @@
 <html lang="en-GB"><head><meta charset="utf-8"><title>Pawsome Live – Draw layout</title>
 <link rel="stylesheet" href="assets/pawsome.css">
 <style>
-  /* Holes where OBS shows the cameras and the reveal page (see SETUP.md for exact positions) */
+  /* Layouts: draw.html (reveal page), draw.html?layout=comps (scrolling comps board), draw.html?layout=web (website tour) */
   #bg{position:absolute;inset:0}
   .frame{position:absolute;border:10px solid #fff;border-radius:34px;box-shadow:0 0 0 8px var(--hot),0 18px 30px rgba(91,26,60,.3)}
   .name{position:absolute;left:24px;bottom:-26px;font-size:34px;padding:10px 30px 8px}
-  .reveal-tab{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:32px;padding:10px 34px 8px;white-space:nowrap}
-  .bow{position:absolute;top:-46px;font-size:64px;filter:drop-shadow(0 4px 0 rgba(91,26,60,.25))}
+  .small .name{font-size:24px;padding:7px 20px 5px;bottom:-20px;left:16px}
+  .tab{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:32px;padding:10px 34px 8px;white-space:nowrap;z-index:3}
+  .bow{position:absolute;top:-46px;right:30px;font-size:64px;filter:drop-shadow(0 4px 0 rgba(91,26,60,.25))}
+  .small .bow{font-size:44px;top:-32px;right:18px}
   .bar{position:absolute;left:40px;right:40px;bottom:22px;height:84px;background:#fff;border-radius:999px;display:flex;align-items:center;
        box-shadow:0 0 0 8px var(--hot),0 14px 0 rgba(91,26,60,.25);overflow:hidden}
   .bar .logo-box{background:var(--hot);height:100%;padding:0 40px;display:flex;align-items:center;border-radius:999px}
   .bar .logo-box img{height:50px}
   .bar .rotator{flex:1;font-size:38px;font-weight:700;color:var(--hot);height:1.2em;margin-left:40px}
   .bar .lyb{font-family:"Luckiest";font-size:38px;color:#fff;background:var(--pink);height:100%;display:flex;align-items:center;padding:8px 40px 0;border-radius:999px}
+
+  /* scrolling comps board */
+  .board{position:absolute;overflow:hidden;border-radius:26px;background:var(--blush)}
+  .board .track{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px;animation:up var(--speed,120s) linear infinite}
+  @keyframes up{to{transform:translateY(-50%)}}
+  .cc{background:#fff;border-radius:22px;padding:10px;box-shadow:0 8px 0 rgba(236,45,140,.18);position:relative}
+  .cc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;background:var(--candy)}
+  .cc .pr{position:absolute;top:-8px;right:-8px;background:var(--gold);font-family:"Luckiest";font-size:30px;padding:10px 14px 4px;border-radius:999px;border:5px solid #fff;transform:rotate(6deg)}
+  .cc h4{font-size:22px;line-height:1.1;margin:10px 4px 6px;color:var(--plum);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.2em}
+  .cc .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 4px 4px;font-size:17px;font-weight:700}
+  .cc .ty{color:#fff;background:var(--hot);border-radius:999px;padding:3px 10px;font-size:15px;text-transform:uppercase;white-space:nowrap}
+  .cc .dt{color:var(--hot);white-space:nowrap}
+  .cc.tonight{box-shadow:0 0 0 5px var(--gold),0 8px 0 rgba(236,45,140,.18)}
+  .cc.text{display:flex;flex-direction:column;justify-content:center;min-height:180px;text-align:center}
+
+  /* website tour info card */
+  .info{position:absolute;background:#fff;border-radius:30px;box-shadow:0 0 0 8px var(--hot),0 14px 0 rgba(91,26,60,.25);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .info .url{font-family:"Luckiest";color:var(--hot);font-size:40px;margin-top:10px}
+  .info .rotator{width:100%;font-size:28px;font-weight:700;color:var(--plum);height:2.6em;margin-top:18px}
+  .info .rotator span{white-space:normal}
 </style></head>
 <body>
 <canvas id="bg" width="1920" height="1080"></canvas>
 <div id="frames"></div>
 
 <div class="bar">
-  <div class="logo-box"><img class="white" src="assets/logo.svg" alt="" style="filter:brightness(0) invert(1)"></div>
+  <div class="logo-box"><img src="assets/logo.svg" alt="" style="filter:brightness(0) invert(1)"></div>
   <div class="rotator" id="msg">
     <span>🔮 Get your manifests in the chat!</span>
     <span>📣 Share the live &amp; comment SHARED for a chance of a free ticket</span>
@@ -31,37 +54,85 @@
   <div class="lyb">Love you bye 💖</div>
 </div>
 
+<script src="assets/comps.js"></script>
+<script src="assets/allcomps.js"></script>
 <script>window.PAWSOME_NOSNOW=true</script>
 <script src="assets/pawsome.js"></script>
 <script>
-  // Layout – the same numbers go into OBS (Edit Transform) for each camera / window source.
-  const L = {
-    jess:   {x:40,  y:40,  w:720,  h:405, label:'JESS'},
-    marcus: {x:40,  y:490, w:720,  h:405, label:'MARCUS'},
-    reveal: {x:800, y:40,  w:1080, h:855, label:'🎉 REVEAL THE WINNER'}
+  const P = Pawsome, mode = P.param('layout','draw');
+  // Layouts – the same numbers go into OBS (Edit Transform) for each camera / window source.
+  const LAYOUTS = {
+    draw: {
+      jess:   {x:40,  y:40,  w:720,  h:405, label:'JESS'},
+      marcus: {x:40,  y:490, w:720,  h:405, label:'MARCUS'},
+      main:   {x:800, y:40,  w:1080, h:855, label:'🎉 REVEAL THE WINNER', hole:true}
+    },
+    comps: {
+      jess:   {x:40,  y:40,  w:720,  h:405, label:'JESS'},
+      marcus: {x:40,  y:490, w:720,  h:405, label:'MARCUS'},
+      main:   {x:800, y:40,  w:1080, h:855, label:'🛍️ ALL OUR COMPS', board:true}
+    },
+    web: {
+      main:   {x:40,   y:40,  w:1380, h:870, label:'🛍️ PAWSOMECOMPS.COM', hole:true},
+      jess:   {x:1460, y:40,  w:420,  h:236, label:'JESS', small:true},
+      marcus: {x:1460, y:326, w:420,  h:236, label:'MARCUS', small:true},
+      info:   {x:1460, y:620, w:420,  h:290}
+    }
   };
-  // ?swap=1 puts Marcus on top and Jess underneath
-  if (Pawsome.param('swap','0') === '1'){ const y=L.jess.y; L.jess.y=L.marcus.y; L.marcus.y=y; }
+  const L = LAYOUTS[mode] || LAYOUTS.draw;
+  if (P.param('swap','0') === '1'){ const y=L.jess.y; L.jess.y=L.marcus.y; L.marcus.y=y; }
 
-  // Background with see-through holes
+  // Background with see-through holes for cameras / captured windows
   const c = document.getElementById('bg').getContext('2d');
   const grd = c.createLinearGradient(0,0,1920,1080); grd.addColorStop(0,'#FFE6F1'); grd.addColorStop(1,'#FFC4DE');
   c.fillStyle = grd; c.fillRect(0,0,1920,1080);
   c.fillStyle = 'rgba(243,104,165,.18)';
   for (let y=20;y<1080;y+=120) for (let x=(y/120%2)*60;x<1920;x+=120){ c.beginPath(); c.arc(x,y,10,0,7); c.fill(); }
   c.globalCompositeOperation = 'destination-out';
-  for (const k in L){ const r=L[k]; c.beginPath(); c.roundRect(r.x,r.y,r.w,r.h,26); c.fill(); }
+  for (const k of ['jess','marcus','main']){ const r=L[k]; if (!r || (k==='main' && !r.hole)) continue; c.beginPath(); c.roundRect(r.x,r.y,r.w,r.h,26); c.fill(); }
 
-  // Frames + labels
   const F = document.getElementById('frames');
-  for (const k in L){
-    const r = L[k], d = document.createElement('div');
-    d.className = 'frame'; Object.assign(d.style,{left:(r.x-10)+'px',top:(r.y-10)+'px',width:(r.w+20)+'px',height:(r.h+20)+'px'});
-    d.innerHTML = k === 'reveal'
-      ? `<div class="pill hot reveal-tab">${r.label}</div>`
-      : `<div class="pill name">${r.label}</div><div class="bow" style="right:30px">🎀</div>`;
+  const place = (el, r, pad) => Object.assign(el.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.w+pad*2)+'px',height:(r.h+pad*2)+'px'});
+
+  for (const k of ['jess','marcus','main']){
+    const r = L[k]; if (!r) continue;
+    if (r.board) F.appendChild(board(r));
+    const d = document.createElement('div');
+    d.className = 'frame' + (r.small ? ' small' : ''); place(d, r, 10);
+    d.innerHTML = k === 'main'
+      ? `<div class="pill hot tab">${r.label}</div>`
+      : `<div class="pill name">${r.label}</div><div class="bow">🎀</div>`;
     F.appendChild(d);
   }
-  Pawsome.rotate(document.getElementById('msg'), 6000);
+
+  if (L.info){
+    const d = document.createElement('div'); d.className = 'info'; place(d, L.info, 0);
+    d.innerHTML = `<img src="assets/logo.svg" style="width:220px" alt=""><div class="url">pawsomecomps.com</div>
+      <div class="rotator mid" id="tips"><span>👀 Shout out which comp you want us to show next!</span><span>🎟️ Tickets from 1p – grab yours while we look</span><span>💬 Questions? Drop them in the chat</span><span>⭐ 4.9 on Trustpilot · 400+ reviews</span></div>`;
+    F.appendChild(d); P.rotate(document.getElementById('tips'), 5000);
+  }
+
+  // Scrolling comps board – every live comp (assets/allcomps.js); falls back to tonight's list
+  function board(r){
+    const el = document.createElement('div'); el.className = 'board'; place(el, r, 0);
+    const now = new Date(), mon = now.toLocaleDateString('en-GB',{month:'short'}).toUpperCase().slice(0,3), day = String(now.getDate());
+    const tonight = d => { const m = (d||'').match(/(\d+)\w* (\w{3})/); return !!m && m[1] === day && m[2].toUpperCase() === mon; };
+    let cards;
+    if (window.PAWSOME_ALL && PAWSOME_ALL.length){
+      const nice = s => s.replace(/^(INSTANT WIN|AUTODRAW)\s*[–-]\s*/i,'').toLowerCase().replace(/(^|[\s(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+      cards = PAWSOME_ALL.filter(x => !/FREE ENTRY/i.test(x.p + ' ' + x.t)).map(x => {
+        const tn = tonight(x.d), price = x.p.replace(/P$/,'p');
+        return `<div class="cc${tn?' tonight':''}"><div class="pr">${price}</div><img src="https://pawsomecomps.com/wp-content/uploads/${x.i}" alt="">
+          <h4>${nice(x.t)}</h4><div class="meta"><span class="ty">${x.y}</span><span class="dt">${tn ? '🔥 Tonight' : 'Draws ' + x.d.replace(/^\w{3} /,'').toLowerCase()}</span></div></div>`;
+      });
+    } else {
+      cards = (window.PAWSOME_TONIGHT || []).map(x => `<div class="cc text tonight"><div class="pr">${x.price}</div><h4>${x.title}</h4><div class="meta" style="justify-content:center"><span class="dt">🔥 Draws tonight</span></div></div>`);
+    }
+    const n = cards.length, pad = n % 3 ? '<div></div>'.repeat(3 - n % 3) : '', html = cards.join('') + pad;
+    el.innerHTML = `<div class="track" style="--speed:${Math.max(40, n*7)}s">${html}${html}</div>`;
+    return el;
+  }
+
+  P.rotate(document.getElementById('msg'), 6000);
 </script>
 </body></html>
