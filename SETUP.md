@@ -85,3 +85,9 @@ Only the comps change: the 3 headline cards and the scrolling "Tonight's draws" 
 - Everything resets itself the next day, or tap **Start a fresh live** (twice).
 
 Test it once before Wednesday: press Next draw and +1 SPIN in the dock and check the draw scene updates.
+
+## Pop-ups from the dock (recommended)
+OBS hotkeys can only *show* a source, so F1 won't replay until the pop-up is hidden again. Instead:
+1. In each pop-up's Browser source, add `&mode=dock` to the end of the URL, e.g. `…/popup.html?type=winner&mode=dock`.
+2. Turn their 👁 **on** and leave them on – they stay invisible until triggered.
+3. Use the 🎬 Pop-ups buttons in the Pawsome Control dock – they replay every time you press them.

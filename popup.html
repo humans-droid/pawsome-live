@@ -33,17 +33,24 @@
     lastcall: {big:false, ico:'⏰', h:'FINAL CALL!',         p:'Last chance for tickets before the next draw'}
   }[type] || {};
   if (P.param('text')) T.p = P.param('text');
-  if (type === 'winner'){ const s = PawsomeLive.get(), w = s.winners[s.winners.length-1];
-    if (w && Date.now() - s.winnerAt < 10*60000) T.p = `🎉 ${w.name} – ${w.prize} 🎉`; }
   if (T.hold) document.documentElement.style.setProperty('--hold', T.hold);
   // Sound effect (plays through OBS when "Control audio via OBS" is ticked)
-  if (P.param('sound','1') !== '0'){
-    const a = new Audio('assets/sfx/' + type + '.mp3'); a.volume = Math.min(1, +P.param('vol', 0.8));
-    a.play().catch(() => {});
+  const sfx = new Audio('assets/sfx/' + type + '.mp3'); sfx.volume = Math.min(1, +P.param('vol', 0.8));
+  const dock = P.param('mode','') === 'dock', loaded = Date.now();
+  function play(){
+    if (type === 'winner'){ const st = PawsomeLive.get(), w = st.winners[st.winners.length-1];
+      if (w && Date.now() - st.winnerAt < 10*60000) T.p = `🎉 ${w.name} – ${w.prize} 🎉`; }
+    root.innerHTML = '';
+    void root.offsetWidth;
+    if (P.param('sound','1') !== '0'){ sfx.currentTime = 0; sfx.play().catch(() => {}); }
+    root.innerHTML = T.big
+      ? `<div class="card in"><div class="burst"><h1 class="display">${T.h}</h1><p>${T.p}</p></div></div>`
+      : `<div class="banner"><div class="ico wiggle">${T.ico}</div><div><h2>${T.h}</h2><p>${T.p}</p></div></div>`;
+    if (T.confetti){ P.confetti(260); setTimeout(()=>P.confetti(160), 1200); }
   }
-  root.innerHTML = T.big
-    ? `<div class="card in"><div class="burst"><h1 class="display">${T.h}</h1><p>${T.p}</p></div></div>`
-    : `<div class="banner"><div class="ico wiggle">${T.ico}</div><div><h2>${T.h}</h2><p>${T.p}</p></div></div>`;
-  if (T.confetti){ P.confetti(260); setTimeout(()=>P.confetti(160), 1200); }
+  // Hotkey mode (default): plays when the source is shown. Dock mode (&mode=dock): source stays visible
+  // and plays every time its button is pressed in the Pawsome Control dock.
+  if (dock) PawsomeLive.watch(st => { if (st.fire && st.fire.type === type && st.fire.at > loaded) play(); }, 200);
+  else play();
 </script>
 </body></html>

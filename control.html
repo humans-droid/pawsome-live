@@ -37,6 +37,18 @@
 <ul id="list"></ul>
 <div class="tip">Click a draw to jump to it · ✕ hides it from tonight's list</div>
 
+<h2>🎬 Pop-ups</h2>
+<div class="row" style="flex-wrap:wrap">
+  <button class="big" onclick="fire('drumroll')">🥁 Drumroll</button>
+  <button class="big gold" onclick="fire('winner')">🎉 Winner</button>
+</div>
+<div class="row" style="margin-top:6px">
+  <button style="flex:1" onclick="fire('freebie')">🎟️ Free tickets</button>
+  <button style="flex:1" onclick="fire('share')">📣 Share</button>
+  <button style="flex:1" onclick="fire('lastcall')">⏰ Last call</button>
+</div>
+<div class="tip">Plays on whichever scene is showing – press as many times as you like.</div>
+
 <h2>🎡 Wheel spins</h2>
 <div class="row"><button onclick="spin(-1)">−1</button><div class="spins" id="spins">0</div><button class="big" onclick="spin(1)">+1 SPIN 🎡</button></div>
 
@@ -73,6 +85,7 @@
     if (pos > 0){ const p = v.list[pos-1]; s.current = p.i; s.done = s.done.filter(x => x !== p.i); } }); }
   function jump(i){ PL.set(s => { s.current = i; s.done = s.done.filter(x => x !== i); }); }
   function toggle(i){ PL.set(s => { s.hidden = s.hidden.includes(i) ? s.hidden.filter(x => x !== i) : [...s.hidden, i]; }); }
+  function fire(type){ PL.set(s => { s.fire = {type, at: Date.now()}; }); }
   function spin(d){ PL.set(s => { s.spins = Math.max(0, s.spins + d); if (d > 0) s.spinAt = Date.now(); }); }
   function addWinner(){ const name = $('wn').value.trim(); if (!name) return;
     const prize = $('wp').value.trim() || 'a Pawsome prize';
