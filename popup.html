@@ -9,14 +9,14 @@
   .burst p{font-size:48px;font-weight:700;color:#fff;margin-top:6px;white-space:nowrap}
   .in{animation:bounceIn 1s cubic-bezier(.2,1.6,.4,1) both,out .6s ease-in forwards var(--hold,6.5s)}
   @keyframes bounceIn{from{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}}
-  @keyframes out{to{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+  @keyframes out{to{transform:translate(-50%,-50%) scale(.6);opacity:0;visibility:hidden}}
   .banner{position:absolute;right:60px;top:60px;background:#fff;border-radius:40px;padding:26px 46px 22px;display:flex;gap:26px;align-items:center;
           box-shadow:0 0 0 10px var(--hot),0 18px 0 rgba(91,26,60,.3);animation:slide .8s cubic-bezier(.2,1.4,.4,1) both,slideout .6s ease-in forwards var(--hold,6.5s)}
   .banner .ico{font-size:96px}
   .banner h2{font-family:"Luckiest";font-size:72px;color:var(--hot);line-height:1;padding-top:8px}
   .banner p{font-size:34px;font-weight:600}
   @keyframes slide{from{transform:translateX(900px)}}
-  @keyframes slideout{to{transform:translateX(900px)}}
+  @keyframes slideout{to{transform:translateX(1600px);opacity:0}}
 </style></head>
 <body>
 <div id="root"></div>
