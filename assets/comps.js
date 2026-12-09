@@ -42,7 +42,7 @@ window.PAWSOME_TONIGHT = [
   "live": true
  },
  {
-  "title": "Jellycat Brizzlestomp Bear",
+  "title": "Jellycat Bizzlestomp Bear",
   "price": "2p",
   "live": true
  },
@@ -141,13 +141,13 @@ window.PAWSOME_NEW = [
   "value": "£1,700 of prizes"
  },
  {
-  "type": "Autodraw",
+  "type": "Live Draw",
   "title": "£1,000 for 27p",
   "value": "Worth £1,000"
  },
  {
-  "type": "Autodraw",
-  "title": "£200 Food Shop Voucher",
-  "value": "Worth £200"
+  "type": "Live Draw",
+  "title": "Readers Bundle",
+  "value": "Worth £300"
  }
 ];
