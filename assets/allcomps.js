@@ -34,7 +34,7 @@ window.PAWSOME_ALL = [
   "p": "99P",
   "d": "WED 9TH DEC",
   "y": "Autodraw",
-  "i": "2026/11/Car-Artwork-2-600x600.png"
+  "i": "2026/12/Car-Artwork-600x600.png"
  },
  {
   "t": "INSTANT WIN – COSY JELLYCATS",
@@ -163,11 +163,11 @@ window.PAWSOME_ALL = [
   "i": "2026/12/Live-Draw-Comp-Artwork-5-600x600.png"
  },
  {
-  "t": "WIN A JELLYCAT BRIZZLESTOMP BEAR 🐻",
+  "t": "WIN A JELLYCAT BIZZLESTOMP BEAR 🐻",
   "p": "2P",
   "d": "WED 9TH DEC",
   "y": "Live Draw",
-  "i": "2026/09/Live-Draw-Comp-Artwork-2026-09-23T114926.041-600x600.png"
+  "i": "2026/11/Live-Draw-Comp-Artwork-12-600x600.png"
  },
  {
   "t": "WIN A JELLYCAT FESTIVE BUNDLE WORTH OVER £200 🎄🎅🏻",
