@@ -25,7 +25,7 @@ window.PAWSOME_ALL = [
  {
   "t": "INSTANT WIN – NEW YEAR CASH & CREDIT 💸 (£10,000)",
   "p": "47P",
-  "d": "WED 30TH DEC",
+  "d": "WED 23RD DEC",
   "y": "Instant Win",
   "i": "2026/12/Gemini_Generated_Image-7-600x600.jpeg"
  },
@@ -149,6 +149,13 @@ window.PAWSOME_ALL = [
   "i": "2026/12/Live-Draw-Comp-Artwork-4-600x600.png"
  },
  {
+  "t": "AUTODRAW – WIN A PAIR OF DR MARTENS UP TO £200 👢",
+  "p": "10P",
+  "d": "WED 23RD DEC",
+  "y": "Autodraw",
+  "i": "2026/12/Live-Draw-Comp-Artwork-15-600x600.png"
+ },
+ {
   "t": "INSTANT WIN – £100,000 CASH/CREDIT 💰",
   "p": "£4.97",
   "d": "WED 30TH DEC",
@@ -161,13 +168,6 @@ window.PAWSOME_ALL = [
   "d": "WED 23RD DEC",
   "y": "Live Draw",
   "i": "2026/10/Live-Draw-Comp-Artwork-2026-10-30T064154.633-600x600.png"
- },
- {
-  "t": "WIN A PAIR OF DR MARTENS UP TO £200 👢",
-  "p": "10P",
-  "d": "WED 23RD DEC",
-  "y": "Live Draw",
-  "i": "2026/12/Live-Draw-Comp-Artwork-15-600x600.png"
  },
  {
   "t": "WIN A £250 MYSTERY JELLYCAT BOX 🐻",
