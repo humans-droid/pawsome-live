@@ -1,25 +1,25 @@
 // Headline comps shown on the pre-live screen. Updated each Wednesday.
 window.PAWSOME_COMPS = [
  {
-  "title": "BMW 1 Series",
+  "title": "£1,000 Cash",
   "type": "Live Draw",
-  "price": "17p",
+  "price": "27p",
   "ends": "Tonight",
-  "img": "https://pawsomecomps.com/wp-content/uploads/2026/11/Car-Artwork-2-600x600.png"
+  "img": "https://pawsomecomps.com/wp-content/uploads/2026/04/Comp-Artwork-9-600x600.png"
  },
  {
-  "title": "£10,000 Cash/Credit",
+  "title": "Christmas Wishlist – £1K End Prize",
   "type": "Instant Win",
-  "price": "47p",
+  "price": "99p",
   "ends": "Tonight",
-  "img": "https://pawsomecomps.com/wp-content/uploads/2026/10/Live-Draw-Comp-Artwork-1-1-600x600.png"
+  "img": "https://pawsomecomps.com/wp-content/uploads/2026/11/Live-Draw-Comp-Artwork-3-600x600.png"
  },
  {
-  "title": "iPhone 18 Pro Max / Pixel 11 Pro XL / Samsung S26+",
+  "title": "2025 Apple iPad",
   "type": "Live Draw",
-  "price": "59p",
+  "price": "27p",
   "ends": "Tonight",
-  "img": "https://pawsomecomps.com/wp-content/uploads/2026/10/Live-Draw-Comp-Artwork-2026-10-20T143346.943-600x600.png"
+  "img": "https://pawsomecomps.com/wp-content/uploads/2026/09/Live-Draw-Comp-Artwork-2026-09-22T152253.227-1-600x600.png"
  }
 ];
 
@@ -27,63 +27,108 @@ window.PAWSOME_COMPS = [
 // live:true = drawn on the Wednesday live (shown in the up-next tracker); live:false = autodraw / instant win.
 window.PAWSOME_TONIGHT = [
  {
-  "title": "BMW 1 Series",
-  "price": "17p",
+  "title": "£1,000 Cash",
+  "price": "27p",
   "live": true
  },
  {
-  "title": "£250 Primark Voucher",
-  "price": "17p",
+  "title": "£300 of Charlotte Tilbury",
+  "price": "25p",
   "live": true
  },
  {
-  "title": "iPhone 18 Pro Max / Pixel 11 Pro XL / Samsung S26+",
-  "price": "59p",
+  "title": "Sarah J Maas Collection",
+  "price": "£1",
   "live": true
  },
  {
-  "title": "Nintendo Switch 2 & Game",
-  "price": "7p",
+  "title": "£500 Christmas Shopping Voucher",
+  "price": "9p",
   "live": true
  },
  {
-  "title": "Jellycat Perta Snow Boot",
-  "price": "3p",
+  "title": "Dr Martens (up to £200)",
+  "price": "10p",
   "live": true
  },
  {
-  "title": "Jellycat Ulrich Wolf",
-  "price": "3p",
+  "title": "£500+ Pawsome Mystery Box",
+  "price": "£4.97",
   "live": true
  },
  {
-  "title": "Readers Bundle",
-  "price": "69p",
+  "title": "2025 Apple iPad",
+  "price": "27p",
   "live": true
  },
  {
-  "title": "£10,000 Cash/Credit Instant Win",
-  "price": "47p",
-  "live": false
+  "title": "Jellycat Amuseable Tree",
+  "price": "2p",
+  "live": true
  },
  {
-  "title": "Ultimate Tech Instant Win",
-  "price": "£1.47",
-  "live": false
- },
- {
-  "title": "Girly Things Instant Win",
-  "price": "20p",
-  "live": false
- },
- {
-  "title": "250 BMW 1 Series Tickets (Mini Draw #8)",
+  "title": "Christmas Wishlist Instant Win",
   "price": "99p",
   "live": false
  },
  {
-  "title": "Jellycat Heart Dragon",
-  "price": "2p",
+  "title": "Mystery Prizes Instant Win",
+  "price": "89p",
+  "live": false
+ },
+ {
+  "title": "Naughty or Nice Instant Win",
+  "price": "69p",
+  "live": false
+ },
+ {
+  "title": "£200 Food Shop Voucher",
+  "price": "35p",
+  "live": false
+ },
+ {
+  "title": "Christmas Jellycats Instant Win",
+  "price": "£1.49",
+  "live": false
+ },
+ {
+  "title": "£100 of Jess's Faves Mystery Box",
+  "price": "10p",
+  "live": false
+ },
+ {
+  "title": "Bookish Instant Win",
+  "price": "55p",
+  "live": false
+ },
+ {
+  "title": "Pokémon Center Chaos Rising ETB",
+  "price": "£1.97",
+  "live": false
+ },
+ {
+  "title": "Jellycat Alpine Jack",
+  "price": "5p",
+  "live": false
+ },
+ {
+  "title": "Jellycat Wizard Dog",
+  "price": "10p",
+  "live": false
+ },
+ {
+  "title": "Selfridges Exclusive Jellycat",
+  "price": "5p",
+  "live": false
+ },
+ {
+  "title": "Stanley Cup",
+  "price": "4p",
+  "live": false
+ },
+ {
+  "title": "£200 Cash",
+  "price": "5p",
   "live": false
  },
  {
@@ -105,26 +150,6 @@ window.PAWSOME_TONIGHT = [
   "title": "£50 Pawsome Points",
   "price": "10p",
   "live": false
- },
- {
-  "title": "£250 Amazon Voucher",
-  "price": "10p",
-  "live": false
- },
- {
-  "title": "Frog Dog Harness & Lead (Charity Comp)",
-  "price": "£1",
-  "live": false
- },
- {
-  "title": "£250 Airbnb Voucher",
-  "price": "19p",
-  "live": false
- },
- {
-  "title": "Stanley Cup",
-  "price": "4p",
-  "live": false
  }
 ];
 
@@ -132,32 +157,32 @@ window.PAWSOME_TONIGHT = [
 window.PAWSOME_NEW = [
  {
   "type": "Instant Win",
-  "title": "New Year Home & Tech",
-  "value": "£10,909 of prizes"
- },
- {
-  "type": "Instant Win",
-  "title": "New Year Cash & Credit",
-  "value": "£9,800 of prizes"
- },
- {
-  "type": "Instant Win",
-  "title": "Girly Things",
-  "value": "£4,217 of prizes"
- },
- {
-  "type": "Live Draw",
-  "title": "iPhone 18 Pro Max / Pixel 11 Pro XL / Samsung S26",
-  "value": "Worth £1,300"
+  "title": "Bookish Sunday",
+  "value": "£5,000 of prizes"
  },
  {
   "type": "Autodraw",
-  "title": "£500 Cash for 25p",
+  "title": "New Year's Eve £2,027 for 27p",
+  "value": "Worth £2,027"
+ },
+ {
+  "type": "Live Draw",
+  "title": "£1,000 for 27p",
+  "value": "Worth £1,000"
+ },
+ {
+  "type": "Live Draw",
+  "title": "£500+ Pawsome Mystery Box",
+  "value": "Worth £500"
+ },
+ {
+  "type": "Live Draw",
+  "title": "£500 Jan Sales Shopping Voucher",
   "value": "Worth £500"
  },
  {
   "type": "Autodraw",
-  "title": "Nintendo Switch 2 & Game for 7p",
-  "value": "Worth £469"
+  "title": "2025 Apple iPad",
+  "value": "Worth £349"
  }
 ];
