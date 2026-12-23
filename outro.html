@@ -29,6 +29,7 @@
   .wcard b{display:block;font-family:"Luckiest";font-size:44px;color:var(--hot);padding-top:6px}
   .wcard span{font-size:26px;font-weight:700;color:var(--plum)}
   body.haswins .wins{display:block} body.haswins .reel{display:none}
+  body.xmas .side{top:96px}
   body.nonew .deal{top:330px} body.nonew .congrats{top:440px} body.nonew .lyb{top:600px}
 </style></head>
 <body>
@@ -49,6 +50,7 @@
 <script src="assets/comps.js"></script>
 <script src="assets/live-state.js"></script>
 <script src="assets/pawsome.js"></script>
+<script src="assets/xmas.js"></script>
 <script>
   Pawsome.reel(document.getElementById('reel'), 200);
   PawsomeLive.watch(s => {
@@ -67,6 +69,16 @@
     const half = Math.ceil(N.length / 2);
     document.getElementById('sl').innerHTML = '<div class="pill hot head">✨ New tonight</div>' + N.slice(0, half).map(card).join('');
     document.getElementById('sr').innerHTML = '<div class="pill hot head">✨ New tonight</div>' + N.slice(half).map((c,i)=>card(c,i+half)).join('');
+  }
+  // Christmas dressing (December only, ?xmas=0 to turn off)
+  if (window.PawsomeXmas) {
+    const X = window.PawsomeXmas, G = window.PAWSOME_XMAS_GREETING;
+    document.body.classList.add('xmas');
+    document.querySelectorAll('.side .head').forEach(h => h.textContent = '🎄 New tonight');
+    document.querySelector('.deal').classList.add('xm-cane-pill');
+    document.querySelector('.congrats').innerHTML = `Congrats to tonight's winners 🏆<br><span class="xm-greet">${G}, Pawsome Crew! 🎁</span>`;
+    document.querySelector('.lyb .display').textContent = 'Love you byeeee! 🎅';
+    X.hatOn(document.querySelector('.logo-a'), 92, -62, -46, -24);
   }
 </script>
 </body></html>
