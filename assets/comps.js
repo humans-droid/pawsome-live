@@ -15,11 +15,11 @@ window.PAWSOME_COMPS = [
   "img": "https://pawsomecomps.com/wp-content/uploads/2026/11/Live-Draw-Comp-Artwork-3-600x600.png"
  },
  {
-  "title": "2025 Apple iPad",
-  "type": "Live Draw",
-  "price": "27p",
+  "title": "£10K New Year Cash & Credit",
+  "type": "Instant Win",
+  "price": "47p",
   "ends": "Tonight",
-  "img": "https://pawsomecomps.com/wp-content/uploads/2026/09/Live-Draw-Comp-Artwork-2026-09-22T152253.227-1-600x600.png"
+  "img": "https://pawsomecomps.com/wp-content/uploads/2026/12/Gemini_Generated_Image-7-600x600.jpeg"
  }
 ];
 
@@ -44,11 +44,6 @@ window.PAWSOME_TONIGHT = [
  {
   "title": "£500 Christmas Shopping Voucher",
   "price": "9p",
-  "live": true
- },
- {
-  "title": "Dr Martens (up to £200)",
-  "price": "10p",
   "live": true
  },
  {
@@ -82,6 +77,11 @@ window.PAWSOME_TONIGHT = [
   "live": false
  },
  {
+  "title": "£10K New Year Cash & Credit Instant Win",
+  "price": "47p",
+  "live": false
+ },
+ {
   "title": "£200 Food Shop Voucher",
   "price": "35p",
   "live": false
@@ -93,6 +93,11 @@ window.PAWSOME_TONIGHT = [
  },
  {
   "title": "£100 of Jess's Faves Mystery Box",
+  "price": "10p",
+  "live": false
+ },
+ {
+  "title": "Dr Martens (up to £200)",
   "price": "10p",
   "live": false
  },
@@ -157,13 +162,23 @@ window.PAWSOME_TONIGHT = [
 window.PAWSOME_NEW = [
  {
   "type": "Instant Win",
+  "title": "Big New Year Clearout",
+  "value": "£10,062 of prizes"
+ },
+ {
+  "type": "Instant Win",
+  "title": "Win £2,027 Instantly",
+  "value": "£10,000 of prizes"
+ },
+ {
+  "type": "Instant Win",
   "title": "Bookish Sunday",
   "value": "£5,000 of prizes"
  },
  {
-  "type": "Autodraw",
-  "title": "New Year's Eve £2,027 for 27p",
-  "value": "Worth £2,027"
+  "type": "Live Draw",
+  "title": "£1,000 – Only 100 Tickets",
+  "value": "Worth £1,000"
  },
  {
   "type": "Live Draw",
@@ -174,15 +189,5 @@ window.PAWSOME_NEW = [
   "type": "Live Draw",
   "title": "£500+ Pawsome Mystery Box",
   "value": "Worth £500"
- },
- {
-  "type": "Live Draw",
-  "title": "£500 Jan Sales Shopping Voucher",
-  "value": "Worth £500"
- },
- {
-  "type": "Autodraw",
-  "title": "2025 Apple iPad",
-  "value": "Worth £349"
  }
 ];
